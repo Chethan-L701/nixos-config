@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Target the active graphical user session (adjust UID if not 1000)
+TARGET_UID="${TARGET_UID:-1000}"
+RUNTIME_DIR="/run/user/${TARGET_UID}"
+
+export XDG_RUNTIME_DIR="$RUNTIME_DIR"
+export DBUS_SESSION_BUS_ADDRESS="unix:path=${RUNTIME_DIR}/bus"
+
+# Pick up Wayland or X11 display if present
+if [ -z "${WAYLAND_DISPLAY:-}" ] && [ -S "${RUNTIME_DIR}/wayland-1" ]; then
+    export WAYLAND_DISPLAY="wayland-1"
+fi
+
+TYPE="$1"   # "volume" or "brightness"
+STATE="$2"  # "up", "down", or "mute"
+
+if [ "$TYPE" = "volume" ]; then
+    case "$STATE" in
+        up)   wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+        down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+        mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+    esac
+
+    PCT=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print ($3=="[MUTED]" ? 0 : int($2*100))}')
+    LABEL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print ($3=="[MUTED]" ? "Muted" : int($2*100)"%")}')
+
+    exec notify-send -a "OSD" -u low \
+        -h string:x-dunst-stack-tag:volume \
+        -h int:value:"$PCT" \
+        "Volume" "$LABEL"
+
+elif [ "$TYPE" = "brightness" ]; then
+    case "$STATE" in
+        up)   brightnessctl set +5% >/dev/null ;;
+        down) brightnessctl set 5%- >/dev/null ;;
+    esac
+
+    PCT=$(brightnessctl -m | cut -d, -f4 | tr -d '%')
+    exec notify-send -a "OSD" -u low \
+        -h string:x-dunst-stack-tag:brightness \
+        -h int:value:"$PCT" \
+        "Brightness" "${PCT}%"
+fi
