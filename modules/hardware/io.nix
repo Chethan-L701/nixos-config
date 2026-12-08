@@ -11,7 +11,7 @@
   };
 
   # Enable CUPS to print documents.
-  services.printing.enable = true;
+  # services.printing.enable = false;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -43,18 +43,11 @@
     #monitoring tools
     usbutils # tools to configure and monitor usb parts
     pciutils # tools to configure and monitor pci port in the main board
-    uhubctl # manage connected usbs
-    lshw # ls for hardware
     lm_sensors # sensor tools
-    android-tools # tools such as adb to communicate with android
-    usbguard # firewall for usb
-    hwinfo # print all the hardware info
     acpi # battery monitoring and management tool
     acpid # acpi deamon
-    vnstat # network monitoring tool
     ncdu # storage analysis tool
     htop # better top (task manager)
-    btop # fancy htop
 
   ];
 }

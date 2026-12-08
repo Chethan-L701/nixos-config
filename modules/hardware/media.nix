@@ -31,7 +31,6 @@
     pavucontrol # pulse audio volume control
     brightnessctl # control the screen brightness
     playerctl # media controls for next, prev , puase , play , etc.
-    imagemagick # image manipulation tool
     gapless # gtk4 audio player
     # kdePackages.kdenlive # video editor
 

@@ -44,6 +44,28 @@ return {
             vim.lsp.enable('gopls')
             vim.lsp.enable('ols')
 
+            vim.lsp.enable("texlab")
+
+            vim.lsp.config.texlab = {
+                cmd = { "texlab" },
+                filetypes = { "tex", "bib" },
+                root_markers = { ".git", "latexmkrc", ".latexmkrc", "Makefile" },
+                settings = {
+                    texlab = {
+                        build = {
+                            executable = "latexmk",
+                            args = { "-pdf", "-interaction=nonstopmode", "-synctex=1", "%f" },
+                            forwardSearchAfter = true,
+                        },
+                        forwardSearch = {
+                            executable = "zathura",
+                            args = { "--synctex-forward", "%l:1:%f", "%p" },
+                        },
+                    },
+                },
+            }
+
+
             vim.lsp.config("rust_analyzer", {
                 -- Server-specific settings. See `:help lspconfig-setup`
                 settings = {

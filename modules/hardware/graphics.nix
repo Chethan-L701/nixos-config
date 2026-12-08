@@ -23,7 +23,7 @@
     powerManagement.finegrained = false;
     open = false;
     nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.beta;
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
     prime = {
       offload = {
         enable = true;
@@ -36,6 +36,5 @@
   };
   environment.systemPackages = with pkgs; [
     nvtopPackages.nvidia # monitor nvidia GPU usage
-    nvtopPackages.intel # monitor intel GPU usage
   ];
 }

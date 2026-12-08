@@ -2,7 +2,7 @@
 {
   # Enable the GDM Display Manager.
   # services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  services.desktopManager.gnome.enable = false;
   services.gvfs.enable = true;
 
   environment.gnome.excludePackages = with pkgs; [

@@ -1,9 +1,9 @@
-// DMS Window Rules - Managed by DankMaterialShell
+// DMS Window Rules - Managed by Dux Modular Shell
 // Do not edit manually - changes may be overwritten
 
 // @id=dms-floating-windows @name=DMS Floating Windows
 window-rule {
-    match app-id="^com.danklinux.dms$"
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
     open-floating true
 }
 
@@ -12,6 +12,92 @@ window-rule {
     match app-id="^org.pwmt.zathura$"
     background-effect {
         blur true
-        xray true
+        xray false
     }
+}
+
+// @id=wr_1793027857798030492 @name=zen-beta
+window-rule {
+    match app-id="^zen-beta$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// @id=wr_1793027941031450826 @name=org.gnome.Nautilus
+window-rule {
+    match app-id="^org.gnome.Nautilus$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// @id=wr_1793028053588265661 @name=org.gnome.baobab
+window-rule {
+    match app-id="^org.gnome.baobab$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// @id=wr_1793028076916976829 @name=org.gnome.Calculator
+window-rule {
+    match app-id="^org.gnome.Calculator$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// @id=wr_1793028124955454964 @name=org.gnome.Loupe
+window-rule {
+    match app-id="^org.gnome.Loupe$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// @id=wr_1793028163741179706 @name=org.gnome.SystemMonitor
+window-rule {
+    match app-id="^org.gnome.SystemMonitor$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// @id=wr_1793028183917560494 @name=org.gnome.clocks
+window-rule {
+    match app-id="^org.gnome.clocks$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// @id=wr_1793787360332746954 @name=com.mitchellh.ghostty
+window-rule {
+    match app-id="^com.mitchellh.ghostty$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// @id=wr_1795433574869368733 @name=kitty
+window-rule {
+    match app-id="^kitty$"
+    background-effect {
+        blur false
+    }
+}
+
+// @id=dms-window-opaque @name=DMS Window Opaque
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    opacity 1.00
 }

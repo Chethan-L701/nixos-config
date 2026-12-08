@@ -5,6 +5,7 @@ return {
         event = "InsertEnter",
         opts = {}, -- this is equalent to setup({}) function
     },
+    -- { 'HawkinsT/pathfinder.nvim' },
     {
         "rachartier/tiny-code-action.nvim",
         dependencies = { "folke/snacks.nvim" },

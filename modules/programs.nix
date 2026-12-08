@@ -17,14 +17,25 @@
   programs.nix-index-database.comma.enable = true;
   programs.gpu-screen-recorder.enable = true;
   programs.command-not-found.enable = false;
+  # programs.coolercontrol.enable = true;
 
-  services.openssh.enable = true;
+  # services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    openFirewall = true; # Opens port 22 by default
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+      AllowUsers = [ "chethan" ];
+    };
+  };
 
   # Flatpak
   services.flatpak.enable = true;
 
   # virtualisation.virtualbox.host.enable = true;
-  # virtualisation.waydroid.enable = true;
+  virtualisation.waydroid.enable = true;
 
   environment.systemPackages = with pkgs; [
 
@@ -47,6 +58,10 @@
     # terminal plexar
     zellij
     tmux
+
+    # man pages
+    man-pages
+    man-pages-posix
 
     # nvim and wez
     lua51Packages.lua # lua language interpreter

@@ -40,7 +40,7 @@ in
     ./nvim.nix
     ./nushell.nix
     ./spicetify.nix
-    ./caelestia.nix
+    # ./caelestia.nix
     ./desktop-entries.nix
     # ./openclaw.nix
   ];
@@ -139,7 +139,7 @@ in
     enable = true;
     systemd = {
       enable = true; # default: false
-      autoStart = true; # default: false
+      autoStart = false; # default: false
       environment = {
         USE_LAYER_SHELL = 1;
         QSG_RHI_BACKEND = "vulkan";

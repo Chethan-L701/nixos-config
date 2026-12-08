@@ -39,7 +39,7 @@
     ./modules/fonts.nix
     ./modules/gaming.nix
     ./modules/locales.nix
-    ./modules/fixes.nix
+    # ./modules/fixes.nix
     ./modules/variables.nix
     ./modules/secrets.nix
   ];

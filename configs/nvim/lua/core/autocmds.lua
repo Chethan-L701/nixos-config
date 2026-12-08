@@ -31,3 +31,10 @@ autocmd("BufWritePost", {
         vim.cmd "lsp restart"
     end,
 })
+
+autocmd("FileType", {
+    pattern = { "tex", "bib" },
+    callback = function(args)
+        vim.lsp.start(vim.lsp.config.texlab, { bufnr = args.buf })
+    end,
+})

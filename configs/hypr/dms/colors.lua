@@ -4,24 +4,39 @@
 hl.config({
 	general = {
 		col = {
-			active_border = "rgb(a7c8ff)",
-			inactive_border = "rgb(8c919c)",
+			active_border = "rgb(b9c7e3)",
+			inactive_border = "rgb(8f9097)",
 		},
 	},
 	group = {
 		col = {
-			border_active = "rgb(a7c8ff)",
-			border_inactive = "rgb(8c919c)",
+			border_active = "rgb(b9c7e3)",
+			border_inactive = "rgb(8f9097)",
 			border_locked_active = "rgb(ffb4ab)",
-			border_locked_inactive = "rgb(8c919c)",
+			border_locked_inactive = "rgb(8f9097)",
 		},
 		groupbar = {
 			col = {
-				active = "rgb(a7c8ff)",
-				inactive = "rgb(8c919c)",
+				active = "rgb(b9c7e3)",
+				inactive = "rgb(8f9097)",
 				locked_active = "rgb(ffb4ab)",
-				locked_inactive = "rgb(8c919c)",
+				locked_inactive = "rgb(8f9097)",
 			},
 		},
 	},
 })
+
+-- Effect colors exist only on newer Hyprland; skip them elsewhere instead of raising config errors
+local function themed(key, value)
+	local ok, current = pcall(hl.get_config, key)
+	if ok and current ~= nil then
+		hl.config({ [key] = value })
+	end
+end
+
+themed("decoration.glow.color", "rgba(b9c7e3ee)")
+themed("decoration.glow.color_inactive", "rgba(8f9097ee)")
+themed("decoration.blur.acrylic.tint", "rgba(b9c7e314)")
+themed("decoration.blur.aurora.color1", "rgba(b9c7e329)")
+themed("decoration.blur.aurora.color2", "rgba(ddbdd97a)")
+themed("decoration.blur.fluid_jar.color", "rgba(b9c7e3cc)")

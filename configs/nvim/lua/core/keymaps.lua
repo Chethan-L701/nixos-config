@@ -62,8 +62,8 @@ vim.keymap.set("n", "<C-q>", function()
     }, make_session)
 end, { desc = "Save all and quit" })
 
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "focus left window" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "focus right window" })
+-- vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "focus left window" })
+-- vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "focus right window" })
 vim.keymap.set("n", "<leader>yy", '"+yy', { desc = "copy the current line to the system clipboard" })
 vim.keymap.set({ "v", "n" }, "<leader>y", '"+y', { desc = "copy selection to the system clipboard" })
 vim.keymap.set("n", "<leader>p", '"+p', { desc = "paste from the system keyboard" })
@@ -86,3 +86,18 @@ vim.keymap.set("n", "<leader>so",
         end
     end
 );
+
+vim.keymap.set("n", "<M-e>", function()
+    local word = vim.fn.expand("<cword>");
+    vim.cmd("g/\\<" .. word .. "\\>/p")
+end);
+
+vim.keymap.set("n", "<M-q>", function()
+    local word = vim.fn.expand("<cword>");
+    vim.cmd("g/\\<" .. word .. "\\>/normal nQ")
+end);
+
+vim.keymap.set("n", "<M-S-e>", function()
+    local word = vim.fn.expand("<cWORD>");
+    vim.cmd("g/\\<" .. word .. "\\>/p")
+end);

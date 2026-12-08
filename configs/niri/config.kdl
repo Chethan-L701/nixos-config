@@ -107,7 +107,7 @@ output "eDP-1" {
 }
 
 cursor {
-    hide-after-inactive-ms 5000  // Hides the cursor after 1000 milliseconds (1 second) of inactivity
+    hide-after-inactive-ms 5000  // Hides the cursor in milliseconds 
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -115,7 +115,7 @@ cursor {
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 4
+    gaps 10
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -267,8 +267,9 @@ layout {
 
 //spawn-at-startup "awww-daemon"
 //spawn-at-startup "swaync"
-spawn-at-startup "dms run"
-spawn-at-startup "netscope-backend"
+//spawn-at-startup "dms run"
+spawn-at-startup "noctalia"
+//spawn-at-startup "netscope-backend"
 
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
@@ -394,6 +395,10 @@ window-rule {
 window-rule {
     match app-id=r#"^org\.gnome\.[cC]alculator$"#
     open-floating true
+    background-effect {
+        blur true
+        xray false
+    }
     default-column-width {fixed 625;}
     default-window-height {fixed 625;}
     default-floating-position x=10 y=10 relative-to="bottom-right"
@@ -479,12 +484,16 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+Ctrl+Space hotkey-overlay-title="Restart vicinae service" { spawn "systemctl" "--user" "restart" "vicinae.service"; }
-    Mod+Space hotkey-overlay-title="Run an Application: vicinae" { spawn "vicinae" "toggle"; }
+    Mod+Shift+return hotkey-overlay-title="Open a Terminal: kitty" { spawn "zellij"; }
+    //Mod+Ctrl+Space hotkey-overlay-title="Restart vicinae service" { spawn "systemctl" "--user" "restart" "vicinae.service"; }
+    //Mod+Space hotkey-overlay-title="Run an Application: vicinae" { spawn "vicinae" "toggle"; }
+    Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+
     Mod+D hotkey-overlay-title="Run an Application: tofi" { spawn "/etc/nixos/scripts/tofi-menu.sh"; }
-    Mod+W hotkey-overlay-title="Select a window to focus" { spawn  "vicinae" "vicinae://extensions/vicinae/wm/switch-windows"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: dms" { spawn "dms" "ipc" "lock" "lock"; }
-    Super+L hotkey-overlay-title="Power Menu: dms" { spawn "dms" "ipc" "powermenu" "toggle"; }
+    Mod+W hotkey-overlay-title="Select a window to focus" { spawn  "/etc/nixos/scripts/fuzzel.sh" "windows"; }
+    Mod+P hotkey-overlay-title="open a files using xdg-open" { spawn  "/etc/nixos/scripts/fuzzel.sh" "files"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: dms" { spawn "noctalia" "msg" "session" "lock"; }
+    //Super+L hotkey-overlay-title="Power Menu: dms" { spawn "dms" "ipc" "powermenu" "toggle"; }
 
     // You can also use a shell. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument in the end.
@@ -729,7 +738,8 @@ binds {
     // Alt+V { spawn "vicinae" "vicinae://extensions/vicinae/clipboard/history"; }
     Mod+Period { spawn "vicinae" "vicinae://extensions/mmazzarolo@raycast/unicode-symbols/index"; }
     Mod+Comma { spawn "vicinae" "vicinae://extensions/FezVrasta/emoji/emoji"; }
-    Mod+T { spawn "/etc/nixos/scripts/toggle-top-waybar.sh"; }
+    //Mod+T { spawn "/etc/nixos/scripts/toggle-top-waybar.sh"; }
+    Mod+T { spawn "/etc/nixos/scripts/fuzzel.sh" "search"; }
     Mod+Shift+T { spawn "/etc/nixos/scripts/ocr-select"; }
     Mod+M { spawn "/etc/nixos/scripts/g4music.sh"; }
     Mod+semicolon { spawn "kitten" "quick-access-terminal" "-o" "edge=bottom" "--" "nvim" "/home/chethan/scratch.md"; }
@@ -739,5 +749,11 @@ binds {
 }
 
 // DMS Include Configs
-include "dms/layout.kdl"
-include "dms/windowrules.kdl"
+//include "dms/layout.kdl"
+//include "dms/windowrules.kdl"
+//include "dms/outputs.kdl"
+
+// include "noctalia.kdl"
+
+
+
