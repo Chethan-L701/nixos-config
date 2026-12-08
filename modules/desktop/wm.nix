@@ -17,13 +17,17 @@
 
   # niri wm
   programs.niri.enable = true;
+  # programs.sway.enable = true;
+  programs.dms-shell = {
+    enable = true;
+  };
 
   environment.systemPackages = with pkgs; [
     #hyprland and window management tools
     hyprsunset # reduce blue light from screen
     hyprlang # hyprland language support
     hyprland-qtutils # hyprland tools
-    mpvpaper # wallpaper engine (static, slideshow, live video, etc.)
+    mpvpaper # wallpaper (static, slideshow, live video, etc.)
     hyprpaper # set wallpaper (static)
     hyprshot # screenshot tool
     xdg-desktop-portal-hyprland # xwayland support hyprland
@@ -32,13 +36,8 @@
     # ui elements and other tools
     swaynotificationcenter # a notification control center
     waybar # Status bar
-    wofi # app launcher
     tofi # demu alternative
-    rofi # OG rofi fork for wayland
     cava # Audia visualizer
     wl-clipboard # clipboard for wayland
-    eww # widget system
-
-    wayle
   ];
 }

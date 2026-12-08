@@ -26,6 +26,7 @@
     wayland.enable = true;
   };
   security.pam.services.sddm.enableGnomeKeyring = true;
+  security.polkit.enable = true;
 
   environment.systemPackages = with pkgs; [
     sddm-astronaut

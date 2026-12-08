@@ -17,6 +17,7 @@
       fishPlugins.done # get exit codes
       fishPlugins.fzf-fish # fzf integration for fish shell
       zoxide # better cd
+      eza # ls alt
 
       # files
       fd # better find command
@@ -28,6 +29,10 @@
       obsidian # an extensive document and note taking software
       zathura # pdf reader
 
+      # LaTeX
+      texliveFull
+      texlab
+
       # utils
       ripgrep # better grep tool
       unzip # to extract zip files
@@ -37,7 +42,6 @@
       fastfetch # prints basic info on the system and its status
       killall # uses name of the program to kill all the instance of the program running
       awww # wallpaper engine for wayland
-      pywal # generate wallpaper based color schemes
       file # give the file info
 
       # CLI tolls
@@ -51,6 +55,7 @@
       # Compilers and language tools(lsp, debugger, build tools, etc.)
 
       #C/C++
+      clang-tools
       cmake # configuration tools C/C++ language
       ninja # build tool for C/C++ (alternative to make)
       inputs.raddebugger.packages.${pkg.stdenv.hostPlatform.system}.default # debugger
@@ -58,12 +63,11 @@
       #nix
       nil # nix lsp
       nixd # ...
-      nh # nix search
+      nh
       mcp-nixos
 
       # json
       vscode-json-languageserver
-      prettier
       # python
       python3
       pyright
@@ -71,13 +75,12 @@
       ghc
       haskell-language-server
       # ides and editors
-      zed-editor # minimal gui editor
+      zed-editor
       vscode
       # (blender.override { cudaSupport = true; })
 
       # social
       discord # Social Connectivity Software with channels
-      betterdiscordctl # Extend Discord capabilities
 
       # kdePackages.kdenlive
       gimp # Image editing software

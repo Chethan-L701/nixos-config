@@ -20,7 +20,6 @@ let
     "kitty"
     "ghostty"
     "nvim"
-    "nvim-old"
     "yazi"
     "zed"
   ];
@@ -37,13 +36,13 @@ in
     inputs.vicinae.homeManagerModules.default
     inputs.zen-browser.homeModules.beta
     inputs.caelestia-shell.homeManagerModules.default
-    inputs.nix-openclaw.homeManagerModules.openclaw
+    # inputs.nix-openclaw.homeManagerModules.openclaw
     ./nvim.nix
     ./nushell.nix
     ./spicetify.nix
     ./caelestia.nix
     ./desktop-entries.nix
-    ./openclaw.nix
+    # ./openclaw.nix
   ];
 
   home.stateVersion = "24.11"; # Please read the comment before changing.
@@ -143,6 +142,7 @@ in
       autoStart = true; # default: false
       environment = {
         USE_LAYER_SHELL = 1;
+        QSG_RHI_BACKEND = "vulkan";
       };
     };
     settings = {

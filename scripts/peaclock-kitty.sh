@@ -1,5 +1,22 @@
 if [ "$DESKTOP_SESSION" == "hyprland-uwsm" ]; then
-    notify-send "not implemented for hyprland"
+    peaclock_id=$(hyprctl clients -j | jq '.[] | select(.class=="peaclock-widget") | .address' | sed "s/\"//g")
+
+    if [ -n "$peaclock_id" ]; then
+        current_workspace=$(hyprctl activeworkspace -j | jq '.id')
+        peaclock_workspace=$(hyprctl clients -j | jq ".[] | select(.address==\"$peaclock_id\") | .workspace.id")
+
+        if [ "$current_workspace" == "$peaclock_workspace" ]; then 
+            hyprctl dispatch "hl.dsp.window.move({ workspace = 'special:clock', window = 'address:$peaclock_id'})"
+        else
+            hyprctl dispatch  'hl.dsp.workspace.toggle_special("clock")'
+        fi
+    else
+        uwsm app -- kitty --app-id peaclock-widget peaclock &
+        #peaclock_id=$(hyprctl clients -j | jq '.[] | select(.class=="peaclock-widget") | .address' | sed "s/\"//g")
+        #hyprctl dispatch "hl.dsp.window.move({ workspace = 'special:clock', window = 'address:$peaclock_id'})"
+    fi
+
+
 elif [ "$DESKTOP_SESSION" == "niri" ]; then
     echo "Detected user desktop session niri."
 

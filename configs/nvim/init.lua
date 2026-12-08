@@ -1,1 +1,1 @@
-/nix/store/5cpqyn3d8lx0spbpz5bx30xn1lnavinv-home-manager-files/.config/nvim/init.lua
+/nix/store/kpbazsmb9p130x8a94jdnnkmcpp40n8k-home-manager-files/.config/nvim/init.lua

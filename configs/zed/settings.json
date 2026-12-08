@@ -7,6 +7,10 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+    "document_symbols": "on",
+    "global_lsp_settings": {
+        "button": false
+    },
     "show_signature_help_after_edits": true,
     "auto_signature_help": true,
     "cli_default_open_behavior": "new_window",
@@ -96,6 +100,6 @@
     "theme": {
         "mode": "dark",
         "light": "One Light",
-        "dark": "Caelestia",
+        "dark": "Catppuccin Espresso (Blur)",
     },
 }

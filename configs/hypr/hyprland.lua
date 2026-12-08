@@ -297,6 +297,9 @@ hl.bind(mainMod .. "+ M", hl.dsp.exec_cmd("/etc/nixos/scripts/g4music.sh"))
 -- screen reader (ocr)
 hl.bind(mainMod .. "+ SHIFT + T", hl.dsp.exec_cmd("bash -c /etc/nixos/scripts/ocr-select"))
 
+-- clock
+hl.bind(mainMod .. "+ C", hl.dsp.exec_cmd("/etc/nixos/scripts/peaclock-kitty.sh"))
+
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -446,4 +449,24 @@ hl.window_rule({
     float = true,
     center = true,
     size = { "monitor_w * 0.75", "monitor_h * 0.6" }
+})
+
+
+hl.window_rule({
+    name = "peaclock",
+    match = { class = "peaclock-widget" },
+    float = true,
+    center = true,
+    decorate = false,
+    size = { "monitor_w * 0.75", "monitor_h * 0.55" }
+})
+
+
+hl.window_rule({
+    name = "gnome-clock",
+    match = { class = "org.gnome.clocks" },
+    float = true,
+    persistent_size = true,
+    decorate = false,
+    move = "monitor_w-window_w-20 monitor_h-window_h-20",
 })

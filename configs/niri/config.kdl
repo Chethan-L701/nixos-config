@@ -79,7 +79,7 @@ output "eDP-1" {
     // for the resolution.
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    mode "1920x1080@144.0"
+    mode "1920x1080@144.003"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
     scale 1.0
@@ -265,8 +265,10 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-spawn-at-startup "awww-daemon"
-spawn-at-startup "swaync"
+//spawn-at-startup "awww-daemon"
+//spawn-at-startup "swaync"
+spawn-at-startup "dms run"
+spawn-at-startup "netscope-backend"
 
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
@@ -320,6 +322,47 @@ window-rule {
     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     open-floating true
+}
+
+window-rule {
+    match app-id=r#"kitty"#
+    open-floating false
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+window-rule {
+    opacity 0.8
+    match app-id=r#"code"#
+    open-floating false
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id=r#"dev.zed.Zed"#
+    open-floating false
+    background-effect {
+        blur true
+    }
+}
+window-rule {
+    match app-id=r#"zen-beta"#
+    open-floating false
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id=r#"dms:bar"#
+    background-effect {
+        blur true
+        xray false
+    }
 }
 
 window-rule {
@@ -440,7 +483,8 @@ binds {
     Mod+Space hotkey-overlay-title="Run an Application: vicinae" { spawn "vicinae" "toggle"; }
     Mod+D hotkey-overlay-title="Run an Application: tofi" { spawn "/etc/nixos/scripts/tofi-menu.sh"; }
     Mod+W hotkey-overlay-title="Select a window to focus" { spawn  "vicinae" "vicinae://extensions/vicinae/wm/switch-windows"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: dms" { spawn "dms" "ipc" "lock" "lock"; }
+    Super+L hotkey-overlay-title="Power Menu: dms" { spawn "dms" "ipc" "powermenu" "toggle"; }
 
     // You can also use a shell. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument in the end.
@@ -679,7 +723,8 @@ binds {
     Ctrl+Alt+Delete { quit; }
 
     Mod+Shift+P { spawn "pavucontrol"; }
-    Mod+N { spawn "swaync-client" "-t" "-sw"; }
+    Mod+N { spawn "dms" "ipc" "notifications" "toggle"; }
+    Mod+A { spawn "dms" "ipc" "launcher" "toggle"; }
     Mod+Alt+K { spawn "kitten" "quick-access-terminal" "-o" "edge=bottom" "--" "/etc/nixos/scripts/kitty-quick-access.sh"; }
     // Alt+V { spawn "vicinae" "vicinae://extensions/vicinae/clipboard/history"; }
     Mod+Period { spawn "vicinae" "vicinae://extensions/mmazzarolo@raycast/unicode-symbols/index"; }
@@ -692,3 +737,7 @@ binds {
     Mod+Alt+C { spawn "kitty" "--session" "~/.config/kitty/sessions/configs.kitty-session"; }
     Mod+C {spawn "/etc/nixos/scripts/peaclock-kitty.sh";}
 }
+
+// DMS Include Configs
+include "dms/layout.kdl"
+include "dms/windowrules.kdl"

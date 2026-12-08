@@ -24,16 +24,20 @@
   services.flatpak.enable = true;
 
   # virtualisation.virtualbox.host.enable = true;
-  virtualisation.waydroid.enable = true;
+  # virtualisation.waydroid.enable = true;
 
   environment.systemPackages = with pkgs; [
+
+    # alt vcs
+    jujutsu
+
     # C / C++
     gcc
     gnumake
 
     #editors
     vim # vim editors
-    emacs # emacs editor
+    # emacs # emacs editor
     delta # diff pager
 
     #terminals
