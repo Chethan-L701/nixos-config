@@ -21,6 +21,8 @@
       nerd-fonts.jetbrains-mono
       nerd-fonts.mononoki
       nerd-fonts.ubuntu
+      nerd-fonts.hurmit
+      (pkgs.callPackage ./fonts/maple-font.nix { })
     ];
   };
 
