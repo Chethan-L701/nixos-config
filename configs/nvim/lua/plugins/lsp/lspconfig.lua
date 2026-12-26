@@ -80,6 +80,8 @@ return {
                 },
             })
             vim.lsp.enable("rust_analyzer")
+            vim.lsp.config("clangd",
+                { cmd = { "clangd", "--experimental-modules-support", "--compile-commands-dir=build" } })
             vim.lsp.enable("clangd")
             vim.lsp.enable('basedpyright')
 

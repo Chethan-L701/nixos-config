@@ -7,29 +7,30 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+    "restore_on_startup": "launchpad",
     "document_symbols": "on",
     "global_lsp_settings": {
-        "button": false
+        "button": false,
     },
     "show_signature_help_after_edits": true,
     "auto_signature_help": true,
     "cli_default_open_behavior": "new_window",
     "outline_panel": {
-        "dock": "right"
+        "dock": "right",
     },
     "collaboration_panel": {
-        "dock": "right"
+        "dock": "right",
     },
     "git_panel": {
-        "dock": "right"
+        "dock": "right",
     },
     "which_key": {
-        "enabled": true
+        "enabled": true,
     },
     "session": {
-        "trust_all_worktrees": true
+        "trust_all_worktrees": true,
     },
-    "buffer_font_family": "Cartograph CF",
+    "buffer_font_family": "Hurmit Nerd Font",
     "ui_font_family": ".ZedSans",
     "project_panel": {
         "show_diagnostics": "errors",
@@ -82,6 +83,17 @@
         "enabled": true,
     },
 
+    "lsp": {
+        "clangd": {
+            "binary": {
+                "arguments": [
+                    "--experimental-modules-support",
+                    "--compile-commands-dir=build",
+                ],
+            },
+        },
+    },
+
     "git": {
         "git_gutter": null,
         "gutter_debounce": null,
@@ -100,6 +112,6 @@
     "theme": {
         "mode": "dark",
         "light": "One Light",
-        "dark": "Catppuccin Espresso (Blur)",
+        "dark": "Catppuccin Mocha (Blur) [Light]",
     },
 }

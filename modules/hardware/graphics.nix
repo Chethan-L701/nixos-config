@@ -35,6 +35,6 @@
     };
   };
   environment.systemPackages = with pkgs; [
-    nvtopPackages.nvidia # monitor nvidia GPU usage
+    nvtop # monitor nvidia GPU usage
   ];
 }

@@ -77,5 +77,8 @@
 
     direnv
     nix-direnv
+
+    # virtualisation
+    qemu_full
   ];
 }

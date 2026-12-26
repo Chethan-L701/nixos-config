@@ -33,6 +33,17 @@
       ];
     };
 
+    arch-virt = {
+      name = "Arch Machine[qemu]";
+      icon = "arch";
+      genericName = "Arch VM";
+      exec = "/etc/nixos/scripts/qemu-arch.sh";
+      terminal = false;
+      categories = [
+        "Development"
+      ];
+    };
+
     antigravity = {
       name = "Antigravity IDE";
       icon = "antigravity";

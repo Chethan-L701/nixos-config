@@ -1,4 +1,4 @@
-options="htop\nyazi\nbluetui\nopen-file\nwallpapers\ntmux-sessions\nswitch-windows\nplayerctl\nnushell\nfish\nactions\n"
+options="htop\nyazi\nbluetui\nopen-file\nwallpapers\ntmux-sessions\nswitch-windows\nplayerctl\nnushell\nfish\nactions\npython\n"
 
 selection=$(printf $options | fzf --color='fg:7,pointer:14')
 
@@ -9,6 +9,10 @@ if [ "$selection" == "htop" ]; then
 elif [ "$selection" == "fish" ]; then
 
     fish
+
+elif [ "$selection" == "python" ]; then
+
+    python
 
 elif [ "$selection" == "nushell" ]; then
 

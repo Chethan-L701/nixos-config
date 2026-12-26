@@ -23,7 +23,7 @@ vim.keymap.set("n", "<leader>-", function()
     vim.cmd([[:split]])
 end, { desc = "horizontal split" })
 
-diffview_open = false
+local diffview_open = false
 vim.keymap.set("n", "<leader>dv", function()
     if diffview_open then
         diffview_open = false

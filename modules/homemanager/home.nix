@@ -32,17 +32,17 @@ in
   home.enableNixpkgsReleaseCheck = false;
 
   imports = [
-    # inputs.catppuccin.homeModules.catppuccin
     inputs.vicinae.homeManagerModules.default
     inputs.zen-browser.homeModules.beta
-    inputs.caelestia-shell.homeManagerModules.default
-    # inputs.nix-openclaw.homeManagerModules.openclaw
     ./nvim.nix
     ./nushell.nix
     ./spicetify.nix
-    # ./caelestia.nix
     ./desktop-entries.nix
+    # inputs.catppuccin.homeModules.catppuccin
+    # inputs.caelestia-shell.homeManagerModules.default
+    # inputs.nix-openclaw.homeManagerModules.openclaw
     # ./openclaw.nix
+    # ./caelestia.nix
   ];
 
   home.stateVersion = "24.11"; # Please read the comment before changing.
